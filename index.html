@@ -1425,6 +1425,28 @@
 <script>
 (function(){
   var API='https://api.rentos.online', LS='rentos_site_chat', seen=0, opened=false, mode='chat', sending=false;
+  var validRef=/^[A-Za-z0-9_-]{1,40}$/;
+  var urlRef=new URLSearchParams(window.location.search).get('ref');
+  if (urlRef && /^vk$/i.test(urlRef)) urlRef='vk';
+  var savedRef=(document.cookie.match(/(?:^|;\s*)rentos_ref=([^;]*)/)||[])[1];
+  var campaign=validRef.test(urlRef||'')?urlRef:validRef.test(savedRef||'')?savedRef:null;
+  if(campaign){
+    document.querySelectorAll('a[href^="https://app.rentos.online/"]').forEach(function(link){
+      var destination=new URL(link.href);
+      destination.searchParams.set('ref',campaign);
+      link.href=destination.href;
+    });
+  }
+  if(campaign&&campaign===urlRef){
+    var rememberCampaign=function(){
+      document.cookie='rentos_ref='+campaign+'; Max-Age=2592000; Path=/; Secure; SameSite=Lax';
+    };
+    var cookieAccepted=false;
+    try{cookieAccepted=localStorage.getItem('rentos_cookie_ok')==='1'}catch(e){}
+    if(cookieAccepted)rememberCampaign();
+    else document.getElementById('cookieOk')?.addEventListener('click',rememberCampaign,{once:true});
+    fetch(API+'/api/ref/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:campaign}),keepalive:true}).catch(function(){});
+  }
   var fab=document.getElementById('rw-fab'), callOpen=document.getElementById('rw-call-open'),
       box=document.getElementById('rw-box'), msgs=document.getElementById('rw-msgs'),
       dot=document.getElementById('rw-dot'), phone=document.getElementById('rw-phone'),
@@ -1466,7 +1488,6 @@
   });
   function tok(){try{return localStorage.getItem(LS)||''}catch(e){return ''}}
   function setTok(t){try{if(t)localStorage.setItem(LS,t)}catch(e){}}
-  function ref(){try{var m=document.cookie.match(/rentos_ref=([^;]+)/);return m?m[1]:null}catch(e){return null}}
   function add(kind,text){var d=document.createElement('div');d.className='rw-m '+kind;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
   function greet(){if(!msgs.children.length)add('in','Добрый день! Подтвердите телефон кодом из СМС и напишите свой вопрос.')}
   function render(list){
@@ -1548,7 +1569,7 @@
     var value=textInput.value.trim();if(!value)return;
     var number=verifiedContact();if(!number)return;
     sending=true;sendButton.disabled=true;
-    request('/api/site/chat/send',{text:value,phone:number,pd:true,phoneVerification:proof.token,token:tok()||null,ref:ref()})
+    request('/api/site/chat/send',{text:value,phone:number,pd:true,phoneVerification:proof.token,token:tok()||null,ref:campaign})
       .then(function(d){setTok(d.token);add('out',value);if(textInput.value.trim()===value)textInput.value='';textInput.focus()})
       .catch(function(e){error.textContent=e.message})
       .finally(function(){sending=false;sendButton.disabled=false});
@@ -1558,7 +1579,7 @@
   callButton.addEventListener('click',function(){
     var number=verifiedContact();if(!number)return;
     callButton.disabled=true;
-    request('/api/site/call',{phone:number,pd:true,phoneVerification:proof.token,token:tok()||null,ref:ref()})
+    request('/api/site/call',{phone:number,pd:true,phoneVerification:proof.token,token:tok()||null,ref:campaign})
       .then(function(d){setTok(d.token);error.textContent='';document.getElementById('rw-chat').hidden=false;document.querySelector('.rw-send').hidden=true;add('sys',d.message||'Заявка принята')})
       .catch(function(e){error.textContent=e.message})
       .finally(function(){callButton.disabled=false});
