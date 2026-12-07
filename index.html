@@ -285,17 +285,38 @@
     color:var(--primary);background:rgba(91,124,222,.1);padding:4px 9px;border-radius:99px;text-transform:uppercase;
     vertical-align:middle;margin-left:8px;font-weight:500}
 
-  /* nav login + exclusivity */
-  .nav-sections{display:flex;align-items:center;gap:clamp(8px,2vw,24px);margin-inline:8px;
-    color:var(--night-ink);font-size:clamp(11px,1.3vw,14px);font-weight:600;white-space:nowrap}
+  /* Main navigation */
+  .nav-sections{display:flex;align-items:center;gap:clamp(12px,1.35vw,22px);margin-inline:12px;
+    color:var(--night-ink);font-size:13px;font-weight:600;white-space:nowrap}
   .nav-sections a{display:inline-flex;align-items:center;min-height:44px}
-  .nav-sections a:hover,.nav-sections a:focus-visible{text-decoration:underline}
+  .nav-sections a:hover,.nav-sections a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
   nav.solid .nav-sections{color:var(--ink)}
-  #ai{scroll-margin-top:72px}
+  .nav-toggle,.nav-sections .nav-menu-access{display:none}
+  #features,#ai,#trydemo{scroll-margin-top:72px}
+
+  @media(max-width:1020px){
+    .nav-in{position:relative;gap:10px}
+    .nav-actions .nav-cta{display:none}
+    .nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-inline-start:auto;
+      min-height:44px;padding:0 12px;border:1px solid var(--night-line);border-radius:11px;background:transparent;
+      color:var(--night-ink);font:600 14px/1 var(--body);cursor:pointer}
+    .nav-toggle-icon{width:15px;height:12px;border-block:2px solid currentColor;position:relative}
+    .nav-toggle-icon::after{content:"";position:absolute;inset:50% 0 auto;border-top:2px solid currentColor;transform:translateY(-50%)}
+    nav.solid .nav-toggle{color:var(--ink);border-color:var(--line-strong)}
+    .nav-sections{display:none;position:absolute;inset:100% 12px auto auto;width:min(340px,calc(100% - 24px));
+      max-height:calc(100dvh - 155px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;
+      gap:2px;margin:0;padding:8px;background:var(--night-card);border:1px solid var(--night-line);
+      border-radius:14px;box-shadow:0 12px 32px rgba(12,17,32,.18);font-size:15px}
+    nav.solid .nav-sections{background:var(--card);border-color:var(--line-strong)}
+    nav.nav-open .nav-sections{display:flex}
+    .nav-sections a{padding:0 12px;border-radius:8px}
+    .nav-sections a:hover{background:rgba(91,124,222,.12)}
+    .nav-sections .nav-menu-access{display:flex;justify-content:center;margin-top:6px;color:#fff}
+    .nav-sections .nav-menu-access:hover{background:var(--primary-hover)}
+  }
   @media(max-width:380px){
     .nav-in{padding-inline:12px}
     .nav-in .logo{font-size:18px}
-    .nav-sections{gap:6px;margin-inline:6px}
   }
   .nav-actions{display:flex;align-items:center;gap:14px}
   .nav-login{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--night-ink);
@@ -567,12 +588,20 @@
 <body>
 
 <!-- NAV -->
-<nav id="nav">
+<nav id="nav" aria-label="Основная навигация">
   <div class="nav-in">
     <a href="#top" class="logo">RentOS<span class="dot">.</span></a>
-    <div class="nav-sections" role="group" aria-label="Разделы сайта">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sections">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+      Меню
+    </button>
+    <div class="nav-sections" id="nav-sections" role="group" aria-label="Разделы сайта">
+      <a href="#features">Возможности</a>
       <a href="#ai">ИИ-приёмка уборки</a>
+      <a href="#customer-reviews">Отзывы</a>
+      <a href="#trydemo">Демо</a>
       <a href="#pricing">Тарифы</a>
+      <a href="https://app.rentos.online/" class="btn btn-primary nav-menu-access">Получи доступ</a>
     </div>
     <div class="nav-actions">
       <a href="#" data-cabinet class="nav-login" title="Личный кабинет">
@@ -635,7 +664,7 @@
 </div>
 
 <!-- TRUST -->
-<section class="trust">
+<section class="trust" id="features">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Только то, что реально работает</div>
@@ -1025,8 +1054,8 @@
     <div class="price-card">
       <div class="price-beta">Закрытая бета: для первых 100 операторов ставка зафиксирована навсегда — это фактически себестоимость</div>
       <div class="price-two">
-        <a class="pt" href="https://app.rentos.online/?tariff=monthly_2" style="color:inherit;text-decoration:none"><div class="price-num">2%</div><div class="price-of">выплата 10-го за прошлый месяц</div></a>
-        <div class="pt"><div class="price-num">2,5%</div><div class="price-of">выплаты 10-го и 25-го</div></div>
+        <a class="pt" href="https://app.rentos.online/?tariff=monthly_2" style="color:inherit;text-decoration:none"><div class="price-num">2%</div><div class="price-of">выплата раз в месяц</div></a>
+        <div class="pt"><div class="price-num">2,5%</div><div class="price-of">выплаты два раза в месяц</div></div>
         <div class="pt"><div class="price-num">3%</div><div class="price-of">выплаты каждый день</div></div>
       </div>
       <div class="price-switch">В кабинете можно выбрать тариф и увидеть дату перехода</div>
@@ -1187,7 +1216,7 @@
       <div class="foot-col">
         <h5>Продукт</h5>
         <a href="#game">Мини-игра «Ночная смена»</a>
-        <a href="#top">Возможности</a>
+        <a href="#features">Возможности</a>
         <a href="#pricing">Стоимость</a>
         <a href="https://app.rentos.online/">Доступ в бету</a>
       </div>
@@ -1228,6 +1257,30 @@
   var nav = document.getElementById('nav');
   function onScroll(){ if(window.scrollY > 40) nav.classList.add('solid'); else nav.classList.remove('solid'); }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var navToggle = nav.querySelector('.nav-toggle');
+  var navSections = nav.querySelector('.nav-sections');
+  function setNavMenu(open){
+    nav.classList.toggle('nav-open',open);
+    navToggle.setAttribute('aria-expanded',String(open));
+  }
+  navToggle.addEventListener('click',function(){
+    setNavMenu(navToggle.getAttribute('aria-expanded')!=='true');
+  });
+  navSections.addEventListener('click',function(event){
+    if(event.target.closest('a'))setNavMenu(false);
+  });
+  document.addEventListener('click',function(event){
+    if(nav.classList.contains('nav-open')&&!nav.contains(event.target))setNavMenu(false);
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'&&nav.classList.contains('nav-open')){
+      setNavMenu(false);
+      navToggle.focus();
+    }
+  });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>1020&&nav.classList.contains('nav-open'))setNavMenu(false);
+  });
 
   // stars
   var starWrap = document.getElementById('stars');
