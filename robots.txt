@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /deck/
+Disallow: /demo/
+Sitemap: https://rentos.online/sitemap.xml

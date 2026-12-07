@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RentOS — операционная система, которая думает как собственник бизнеса в интересах чистой прибыли</title>
-<meta name="description" content="RentOS берёт на себя грязную работу — заселение, паспорта, коды от замков, чаты, депозиты, уборки и конфликты. А ты занимаешься чистой прибылью.">
+<title>RentOS — CRM для посуточной аренды с ИИ-приёмкой уборки</title>
+<meta name="description" content="RentOS — CRM для посуточной аренды. ИИ разбирает споры с гостями, принимает уборку по фото и говорит горничной, что переделать за 30 секунд">
+<link rel="canonical" href="https://rentos.online/">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -284,6 +286,12 @@
     vertical-align:middle;margin-left:8px;font-weight:500}
 
   /* nav login + exclusivity */
+  .nav-sections{display:flex;align-items:center;gap:clamp(8px,2vw,24px);margin-inline:8px;
+    color:var(--night-ink);font-size:clamp(11px,1.3vw,14px);font-weight:600;white-space:nowrap}
+  .nav-sections a{display:inline-flex;align-items:center;min-height:44px}
+  .nav-sections a:hover,.nav-sections a:focus-visible{text-decoration:underline}
+  nav.solid .nav-sections{color:var(--ink)}
+  #ai{scroll-margin-top:72px}
   .nav-actions{display:flex;align-items:center;gap:14px}
   .nav-login{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--night-ink);
     height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--night-line);transition:border-color .15s,color .3s,background .3s}
@@ -527,6 +535,10 @@
 <nav id="nav">
   <div class="nav-in">
     <a href="#top" class="logo">RentOS<span class="dot">.</span></a>
+    <div class="nav-sections" role="group" aria-label="Разделы сайта">
+      <a href="#ai">ИИ-приёмка уборки</a>
+      <a href="#pricing">Тарифы</a>
+    </div>
     <div class="nav-actions">
       <a href="#" data-cabinet class="nav-login" title="Личный кабинет">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
