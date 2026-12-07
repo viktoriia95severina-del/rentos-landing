@@ -64,6 +64,34 @@
   .star{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--primary-hi);opacity:.0;
     animation:blink 4s infinite ease-in-out}
   @keyframes blink{0%,100%{opacity:.05;transform:scale(.8)}50%{opacity:.7;transform:scale(1.3)}}
+  /* Seasonal hero */
+  .hero.winter-hero{background:
+    radial-gradient(ellipse at 82% 29%,rgba(54,116,100,.32),transparent 46%),
+    radial-gradient(ellipse at 9% 0%,rgba(57,71,125,.36),transparent 54%),
+    linear-gradient(153deg,#131a31,#0c1720 64%,#0c1120)}
+  .winter-hero .stars{display:none}
+  .winter-decor{position:absolute;inset:0;pointer-events:none;color:#eef6ff}
+  .winter-garland{position:absolute;inset:55px -12px auto;display:flex}
+  .winter-strand{position:relative;flex:1;height:32px;border-bottom:1px solid rgba(202,177,128,.36);
+    border-radius:0 0 50% 50% / 0 0 100% 100%}
+  .winter-bulb{position:absolute;left:var(--x);top:var(--y);width:5px;height:7px;
+    transform:translateX(-50%);border-radius:1px 1px 55% 55%;background:var(--light,#ffd887);
+    box-shadow:0 0 8px var(--light,#ffd887),0 0 17px var(--light,#ffd887)}
+  .winter-flake{position:absolute;left:var(--x);top:var(--y);width:var(--size,3px);height:var(--size,3px);
+    border-radius:50%;background:currentColor;opacity:var(--opacity,.32);
+    animation:winter-settle 4.5s cubic-bezier(.16,.65,.38,1) var(--delay,0s) both}
+  @keyframes winter-settle{from{transform:translate(-5px,-12px)}to{transform:translate(0,0)}}
+  .winter-spark{position:absolute;left:var(--x);top:var(--y);width:var(--size,12px);height:var(--size,12px);
+    background:#ffe5a7;opacity:.76;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+  @media(max-width:600px){
+    .winter-garland{inset-block-start:64px}
+    .winter-strand{height:20px}
+    .winter-bulb{height:5px;width:4px;box-shadow:0 0 7px var(--light,#ffd887)}
+    .winter-flake{opacity:calc(var(--opacity,.32)*.65)}
+    .winter-spark{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.winter-flake{animation:none}}
+
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
   .hero-copy{padding-inline-start:19px}
   .hero .clock{font-family:var(--mono);font-size:13px;color:var(--night-sub);letter-spacing:.03em;margin-bottom:16px;
@@ -614,7 +642,67 @@
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="top">
+<header class="hero winter-hero" id="top">
+  <div class="winter-decor" aria-hidden="true">
+    <div class="winter-garland">
+      <div class="winter-strand">
+        <i class="winter-bulb" style="--x:8%;--y:42%;--light:#ffd887"></i>
+        <i class="winter-bulb" style="--x:22%;--y:74%;--light:#ffeec8"></i>
+        <i class="winter-bulb" style="--x:36%;--y:94%;--light:#ffaaa2"></i>
+        <i class="winter-bulb" style="--x:50%;--y:98%;--light:#9dddd0"></i>
+        <i class="winter-bulb" style="--x:64%;--y:94%;--light:#ffd887"></i>
+        <i class="winter-bulb" style="--x:78%;--y:74%;--light:#ffeec8"></i>
+        <i class="winter-bulb" style="--x:92%;--y:42%;--light:#ffd887"></i>
+      </div>
+      <div class="winter-strand">
+        <i class="winter-bulb" style="--x:8%;--y:42%;--light:#ffaaa2"></i>
+        <i class="winter-bulb" style="--x:22%;--y:74%;--light:#9dddd0"></i>
+        <i class="winter-bulb" style="--x:36%;--y:94%;--light:#ffd887"></i>
+        <i class="winter-bulb" style="--x:50%;--y:98%;--light:#ffeec8"></i>
+        <i class="winter-bulb" style="--x:64%;--y:94%;--light:#ffd887"></i>
+        <i class="winter-bulb" style="--x:78%;--y:74%;--light:#ffd887"></i>
+        <i class="winter-bulb" style="--x:92%;--y:42%;--light:#ffeec8"></i>
+      </div>
+      <div class="winter-strand">
+        <i class="winter-bulb" style="--x:8%;--y:42%;--light:#ffd887"></i>
+        <i class="winter-bulb" style="--x:22%;--y:74%;--light:#ffeec8"></i>
+        <i class="winter-bulb" style="--x:36%;--y:94%;--light:#ffd887"></i>
+        <i class="winter-bulb" style="--x:50%;--y:98%;--light:#9dddd0"></i>
+        <i class="winter-bulb" style="--x:64%;--y:94%;--light:#ffaaa2"></i>
+        <i class="winter-bulb" style="--x:78%;--y:74%;--light:#ffeec8"></i>
+        <i class="winter-bulb" style="--x:92%;--y:42%;--light:#ffd887"></i>
+      </div>
+    </div>
+    <i class="winter-flake" style="--x:2%;--y:20%;--size:3px;--opacity:0.48;--delay:0.0s"></i>
+    <i class="winter-flake" style="--x:5%;--y:47%;--size:2px;--opacity:0.42;--delay:0.1s"></i>
+    <i class="winter-flake" style="--x:3%;--y:74%;--size:3px;--opacity:0.38;--delay:0.2s"></i>
+    <i class="winter-flake" style="--x:10%;--y:92%;--size:3px;--opacity:0.44;--delay:0.3s"></i>
+    <i class="winter-flake" style="--x:16%;--y:24%;--size:2px;--opacity:0.28;--delay:0.0s"></i>
+    <i class="winter-flake" style="--x:25%;--y:18%;--size:3px;--opacity:0.26;--delay:0.1s"></i>
+    <i class="winter-flake" style="--x:31%;--y:86%;--size:2px;--opacity:0.36;--delay:0.2s"></i>
+    <i class="winter-flake" style="--x:43%;--y:22%;--size:3px;--opacity:0.33;--delay:0.3s"></i>
+    <i class="winter-flake" style="--x:49%;--y:72%;--size:3px;--opacity:0.48;--delay:0.0s"></i>
+    <i class="winter-flake" style="--x:54%;--y:41%;--size:2px;--opacity:0.32;--delay:0.1s"></i>
+    <i class="winter-flake" style="--x:58%;--y:17%;--size:3px;--opacity:0.48;--delay:0.2s"></i>
+    <i class="winter-flake" style="--x:62%;--y:73%;--size:3px;--opacity:0.38;--delay:0.3s"></i>
+    <i class="winter-flake" style="--x:67%;--y:39%;--size:2px;--opacity:0.55;--delay:0.0s"></i>
+    <i class="winter-flake" style="--x:70%;--y:90%;--size:3px;--opacity:0.32;--delay:0.1s"></i>
+    <i class="winter-flake" style="--x:75%;--y:21%;--size:3px;--opacity:0.44;--delay:0.2s"></i>
+    <i class="winter-flake" style="--x:81%;--y:62%;--size:2px;--opacity:0.35;--delay:0.3s"></i>
+    <i class="winter-flake" style="--x:87%;--y:29%;--size:3px;--opacity:0.52;--delay:0.0s"></i>
+    <i class="winter-flake" style="--x:91%;--y:48%;--size:4px;--opacity:0.54;--delay:0.1s"></i>
+    <i class="winter-flake" style="--x:96%;--y:14%;--size:2px;--opacity:0.44;--delay:0.2s"></i>
+    <i class="winter-flake" style="--x:95%;--y:63%;--size:3px;--opacity:0.6;--delay:0.3s"></i>
+    <i class="winter-flake" style="--x:97%;--y:81%;--size:3px;--opacity:0.46;--delay:0.0s"></i>
+    <i class="winter-flake" style="--x:88%;--y:89%;--size:2px;--opacity:0.43;--delay:0.1s"></i>
+    <i class="winter-flake" style="--x:14%;--y:63%;--size:2px;--opacity:0.24;--delay:0.2s"></i>
+    <i class="winter-flake" style="--x:53%;--y:92%;--size:2px;--opacity:0.38;--delay:0.3s"></i>
+    <i class="winter-spark" style="--x:56%;--y:19%;--size:12px"></i>
+    <i class="winter-spark" style="--x:90%;--y:26%;--size:19px"></i>
+    <i class="winter-spark" style="--x:94%;--y:66%;--size:13px"></i>
+    <i class="winter-spark" style="--x:63%;--y:79%;--size:10px"></i>
+    <i class="winter-spark" style="--x:9%;--y:84%;--size:9px"></i>
+  </div>
   <div class="stars" id="stars"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
