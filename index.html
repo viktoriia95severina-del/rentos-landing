@@ -1361,12 +1361,37 @@
   var KEY='rentos_cookie_ok';
   var bar=document.getElementById('cookiebar'), btn=document.getElementById('cookieOk');
   if(!bar||!btn) return;
+  var metrikaLoaded=false;
+  function loadMetrika(){
+    if(metrikaLoaded) return;
+    metrikaLoaded=true;
+    window.ym=window.ym||function(){
+      (window.ym.a=window.ym.a||[]).push(arguments);
+    };
+    window.ym.l=Date.now();
+    window.ym(114925848,'init',{
+      ssr:true,
+      trackLinks:true,
+      accurateTrackBounce:true,
+      webvisor:false
+    });
+    var tag=document.createElement('script');
+    tag.async=true;
+    tag.src='https://mc.yandex.ru/metrika/tag.js?id=114925848';
+    document.head.appendChild(tag);
+  }
+
   var ok=false;
   try{ ok = localStorage.getItem(KEY)==='1'; }catch(e){}
-  if(!ok){ setTimeout(function(){ bar.classList.add('show'); }, 900); }
+  if(ok){
+    loadMetrika();
+  }else{
+    setTimeout(function(){ bar.classList.add('show'); }, 900);
+  }
   btn.addEventListener('click', function(){
     try{ localStorage.setItem(KEY,'1'); }catch(e){}
     bar.classList.remove('show');
+    loadMetrika();
   });
 })();
 </script>
