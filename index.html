@@ -292,6 +292,11 @@
   .nav-sections a:hover,.nav-sections a:focus-visible{text-decoration:underline}
   nav.solid .nav-sections{color:var(--ink)}
   #ai{scroll-margin-top:72px}
+  @media(max-width:380px){
+    .nav-in{padding-inline:12px}
+    .nav-in .logo{font-size:18px}
+    .nav-sections{gap:6px;margin-inline:6px}
+  }
   .nav-actions{display:flex;align-items:center;gap:14px}
   .nav-login{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--night-ink);
     height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--night-line);transition:border-color .15s,color .3s,background .3s}
