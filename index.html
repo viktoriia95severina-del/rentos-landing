@@ -1599,13 +1599,17 @@
     if(!verified()){verificationUI();error.textContent='Подтвердите номер кодом из СМС';(challenge?codeInput:sendCode).focus();return null}
     return number;
   }
+  function reachContactGoal(goal){
+    if(typeof window.ym!=='function')return;
+    try{window.ym(114925848,'reachGoal',goal)}catch(e){}
+  }
   function send(){
     if(sending)return;
     var value=textInput.value.trim();if(!value)return;
     var number=verifiedContact();if(!number)return;
     sending=true;sendButton.disabled=true;
     request('/api/site/chat/send',{text:value,phone:number,pd:true,phoneVerification:proof.token,token:tok()||null,ref:ref()})
-      .then(function(d){setTok(d.token);add('out',value);if(textInput.value.trim()===value)textInput.value='';textInput.focus()})
+      .then(function(d){setTok(d.token);add('out',value);if(textInput.value.trim()===value)textInput.value='';textInput.focus();reachContactGoal('site_chat_sent')})
       .catch(function(e){error.textContent=e.message})
       .finally(function(){sending=false;sendButton.disabled=false});
   }
@@ -1615,7 +1619,7 @@
     var number=verifiedContact();if(!number)return;
     callButton.disabled=true;
     request('/api/site/call',{phone:number,pd:true,phoneVerification:proof.token,token:tok()||null,ref:ref()})
-      .then(function(d){setTok(d.token);error.textContent='';document.getElementById('rw-chat').hidden=false;document.querySelector('.rw-send').hidden=true;add('sys',d.message||'Заявка принята')})
+      .then(function(d){setTok(d.token);error.textContent='';document.getElementById('rw-chat').hidden=false;document.querySelector('.rw-send').hidden=true;add('sys',d.message||'Заявка принята');reachContactGoal('site_callback_requested')})
       .catch(function(e){error.textContent=e.message})
       .finally(function(){callButton.disabled=false});
   });
