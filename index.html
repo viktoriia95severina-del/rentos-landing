@@ -79,8 +79,48 @@
     box-shadow:0 0 8px var(--light,#ffd887),0 0 17px var(--light,#ffd887)}
   .winter-flake{position:absolute;left:var(--x);top:var(--y);width:var(--size,3px);height:var(--size,3px);
     border-radius:50%;background:currentColor;opacity:var(--opacity,.32);
-    animation:winter-settle 4.5s cubic-bezier(.16,.65,.38,1) var(--delay,0s) both}
-  @keyframes winter-settle{from{transform:translate(-5px,-12px)}to{transform:translate(0,0)}}
+    animation:winter-fall var(--duration,10s) linear var(--delay,0s) infinite}
+  @keyframes winter-fall{
+    0%{transform:translate(-12px,-24vh);opacity:0}
+    18%,76%{opacity:var(--opacity,.32)}
+    100%{transform:translate(24px,45vh);opacity:0}
+  }
+  .winter-snow-off .winter-flake{visibility:hidden;animation-play-state:paused}
+  .winter-snow-toggle{display:inline-grid;place-items:center;vertical-align:middle;margin-left:8px;
+    width:28px;height:28px;border:1px solid var(--night-line);border-radius:8px;background:transparent;
+    color:#e7f2ff;font-size:16px;cursor:pointer}
+  .winter-snow-toggle[hidden]{display:none}
+  .winter-snow-toggle[aria-pressed="false"]{opacity:.48}
+  .winter-action{display:inline-flex;align-items:center;gap:7px;max-width:100%;vertical-align:middle}
+  .winter-guide{position:relative;display:block;width:60px;height:62px;flex:0 0 60px;
+    pointer-events:none;filter:drop-shadow(0 3px 4px #080f1c80)}
+  .winter-guide-coat{position:absolute;z-index:2;left:21px;top:31px;width:29px;height:29px;
+    border-radius:13px 13px 5px 5px;border-bottom:4px solid #f7f3e8;
+    background:linear-gradient(90deg,#9c2735,#d83847 48%,#ac2635)}
+  .winter-guide-coat::after{content:"";position:absolute;inset:1px auto 0 13px;width:4px;background:#fff1d9}
+  .winter-guide-face{position:absolute;z-index:3;left:25px;top:17px;width:22px;height:18px;border-radius:48%;
+    background:radial-gradient(circle at 33% 48%,#352b35 0 1px,transparent 1.5px),
+      radial-gradient(circle at 70% 48%,#352b35 0 1px,transparent 1.5px),#f7bc9d}
+  .winter-guide-beard{position:absolute;z-index:4;left:22px;top:27px;width:28px;height:19px;
+    border-radius:32% 32% 55% 55%;clip-path:polygon(0 0,32% 15%,50% 1%,68% 15%,100% 0,94% 52%,74% 78%,50% 100%,25% 80%,7% 54%);
+    background:linear-gradient(#fffdf1 22%,#ece1d5)}
+  .winter-guide-hat{position:absolute;z-index:4;left:23px;top:8px;width:26px;height:13px;
+    border-radius:11px 11px 4px 4px;border-bottom:4px solid #f9f4e7;background:linear-gradient(100deg,#a52336,#de3948)}
+  .winter-guide-point,.winter-guide-wave{position:absolute;z-index:1;top:35px;height:9px;border-radius:6px;background:#c82f41}
+  .winter-guide-point{left:6px;width:21px;transform:rotate(8deg)}
+  .winter-guide-point::before,.winter-guide-wave::after{content:"";position:absolute;top:-1px;width:9px;height:10px;
+    border-radius:50%;background:#df4354;border-inline-end:3px solid #fff3e1}
+  .winter-guide-point::before{left:-3px}
+  .winter-guide-wave{left:44px;width:16px;transform-origin:3px 90%;transform:rotate(-38deg);
+    animation:winter-wave 1.2s ease-in-out 4}
+  .winter-guide-wave::after{right:-2px;border-inline-end:0;border-inline-start:3px solid #fff3e1}
+  .winter-guide-arrow{position:absolute;left:0;top:35px;width:7px;height:7px;border:solid #ffd887;
+    border-width:0 0 2px 2px;transform:rotate(45deg)}
+  @keyframes winter-wave{0%,100%{transform:rotate(-38deg)}40%{transform:rotate(-84deg)}70%{transform:rotate(-24deg)}}
+  @media(max-width:420px){
+    .winter-action{gap:4px}
+    .final-card .winter-action .btn{font-size:14px;padding-inline:12px}
+  }
   .winter-spark{position:absolute;left:var(--x);top:var(--y);width:var(--size,12px);height:var(--size,12px);
     background:#ffe5a7;opacity:.76;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
   @media(max-width:600px){
@@ -90,7 +130,10 @@
     .winter-flake{opacity:calc(var(--opacity,.32)*.65)}
     .winter-spark{display:none}
   }
-  @media(prefers-reduced-motion:reduce){.winter-flake{animation:none}}
+  @media(prefers-reduced-motion:reduce){
+    .winter-flake,.winter-guide-wave{animation:none}
+    .winter-snow-toggle{display:none}
+  }
 
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
   .hero-copy{padding-inline-start:19px}
@@ -697,6 +740,30 @@
     <i class="winter-flake" style="--x:88%;--y:89%;--size:2px;--opacity:0.43;--delay:0.1s"></i>
     <i class="winter-flake" style="--x:14%;--y:63%;--size:2px;--opacity:0.24;--delay:0.2s"></i>
     <i class="winter-flake" style="--x:53%;--y:92%;--size:2px;--opacity:0.38;--delay:0.3s"></i>
+    <i class="winter-flake" style="--x:9%;--y:12%;--size:3px;--opacity:0.27;--duration:9s;--delay:-0s"></i>
+    <i class="winter-flake" style="--x:50%;--y:45%;--size:4px;--opacity:0.33;--duration:10s;--delay:-7s"></i>
+    <i class="winter-flake" style="--x:91%;--y:78%;--size:5px;--opacity:0.40;--duration:11s;--delay:-1s"></i>
+    <i class="winter-flake" style="--x:34%;--y:12%;--size:3px;--opacity:0.46;--duration:12s;--delay:-8s"></i>
+    <i class="winter-flake" style="--x:75%;--y:45%;--size:4px;--opacity:0.53;--duration:13s;--delay:-2s"></i>
+    <i class="winter-flake" style="--x:18%;--y:78%;--size:5px;--opacity:0.27;--duration:14s;--delay:-9s"></i>
+    <i class="winter-flake" style="--x:59%;--y:12%;--size:3px;--opacity:0.33;--duration:15s;--delay:-3s"></i>
+    <i class="winter-flake" style="--x:2%;--y:45%;--size:4px;--opacity:0.40;--duration:9s;--delay:-10s"></i>
+    <i class="winter-flake" style="--x:43%;--y:78%;--size:5px;--opacity:0.46;--duration:10s;--delay:-4s"></i>
+    <i class="winter-flake" style="--x:84%;--y:12%;--size:3px;--opacity:0.53;--duration:11s;--delay:-11s"></i>
+    <i class="winter-flake" style="--x:27%;--y:45%;--size:4px;--opacity:0.27;--duration:12s;--delay:-5s"></i>
+    <i class="winter-flake" style="--x:68%;--y:78%;--size:5px;--opacity:0.33;--duration:13s;--delay:-12s"></i>
+    <i class="winter-flake" style="--x:11%;--y:12%;--size:3px;--opacity:0.40;--duration:14s;--delay:-6s"></i>
+    <i class="winter-flake" style="--x:52%;--y:45%;--size:4px;--opacity:0.46;--duration:15s;--delay:-0s"></i>
+    <i class="winter-flake" style="--x:93%;--y:78%;--size:5px;--opacity:0.53;--duration:9s;--delay:-7s"></i>
+    <i class="winter-flake" style="--x:36%;--y:12%;--size:3px;--opacity:0.27;--duration:10s;--delay:-1s"></i>
+    <i class="winter-flake" style="--x:77%;--y:45%;--size:4px;--opacity:0.33;--duration:11s;--delay:-8s"></i>
+    <i class="winter-flake" style="--x:20%;--y:78%;--size:5px;--opacity:0.40;--duration:12s;--delay:-2s"></i>
+    <i class="winter-flake" style="--x:61%;--y:12%;--size:3px;--opacity:0.46;--duration:13s;--delay:-9s"></i>
+    <i class="winter-flake" style="--x:4%;--y:45%;--size:4px;--opacity:0.53;--duration:14s;--delay:-3s"></i>
+    <i class="winter-flake" style="--x:45%;--y:78%;--size:5px;--opacity:0.27;--duration:15s;--delay:-10s"></i>
+    <i class="winter-flake" style="--x:86%;--y:12%;--size:3px;--opacity:0.33;--duration:9s;--delay:-4s"></i>
+    <i class="winter-flake" style="--x:29%;--y:45%;--size:4px;--opacity:0.40;--duration:10s;--delay:-11s"></i>
+    <i class="winter-flake" style="--x:70%;--y:78%;--size:5px;--opacity:0.46;--duration:11s;--delay:-5s"></i>
     <i class="winter-spark" style="--x:56%;--y:19%;--size:12px"></i>
     <i class="winter-spark" style="--x:90%;--y:26%;--size:19px"></i>
     <i class="winter-spark" style="--x:94%;--y:66%;--size:13px"></i>
@@ -711,10 +778,10 @@
       <p class="hero-answer">Ты, конечно, мой хороший, кто ж еще.</p>
       <p class="lead"><b>RentOS</b> проверит уборку по фото до заезда и не слезет с горничной до тех пор, пока в квартире не будет чисто.</p>
       <div class="hero-actions">
-        <a href="https://app.rentos.online/" class="btn btn-glow">Подключись</a>
+        <span class="winter-action"><a href="https://app.rentos.online/" class="btn btn-glow">Подключись</a><span class="winter-guide" aria-hidden="true"><i class="winter-guide-coat"></i><i class="winter-guide-face"></i><i class="winter-guide-beard"></i><i class="winter-guide-hat"></i><i class="winter-guide-point"></i><i class="winter-guide-wave"></i><i class="winter-guide-arrow"></i></span></span>
         <a href="#game" class="btn btn-ghost">Проживи смену без RentOS</a>
       </div>
-      <div class="hero-note">Для профессиональных участников рынка посуточной аренды</div>
+      <div class="hero-note">Для профессиональных участников рынка посуточной аренды <button class="winter-snow-toggle" type="button" aria-label="Снег" aria-pressed="true" hidden>❄</button></div>
     </div>
     <div>
       <div class="phone" aria-hidden="true">
@@ -728,7 +795,7 @@
             <rect x="29.5" y="1.5" width="14" height="8" rx="2" fill="none" stroke="currentColor" opacity=".65"/>
             <rect x="31" y="3" width="11" height="5" rx="1"/><path d="M45 4v3" stroke="currentColor" opacity=".65"/>
           </svg>
-          <div class="phone-clock"><small>Вторник, 10 ноября</small>20:18</div>
+          <div class="phone-clock"><small>Четверг, 31 декабря</small>20:18</div>
           <div class="phone-notifications">
             <div class="toast"><div class="ico" style="background:#299f59">💬</div><div class="tx"><small>Гость</small>«В квартире грязно»</div></div>
             <div class="toast"><div class="ico" style="background:#5266c5">🧹</div><div class="tx"><small>Горничная</small>«Я уже уехала»</div></div>
@@ -807,7 +874,7 @@
         <div class="board-overlay board-start show" id="ov-start">
           <h3>Готов отдежурить за свою недвижимость?</h3>
           <p>Кликай по задачам как можно быстрее. Каждая просроченная — это злой гость и потерянные деньги.</p>
-          <button class="btn btn-glow" id="btn-start">Начни смену</button>
+          <span class="winter-action"><button class="btn btn-glow" id="btn-start">Начни смену</button><span class="winter-guide" aria-hidden="true"><i class="winter-guide-coat"></i><i class="winter-guide-face"></i><i class="winter-guide-beard"></i><i class="winter-guide-hat"></i><i class="winter-guide-point"></i><i class="winter-guide-wave"></i><i class="winter-guide-arrow"></i></span></span>
         </div>
         <div class="board-overlay" id="ov-end">
           <h3 id="end-title">Смена окончена.</h3>
@@ -1280,7 +1347,7 @@
       <div class="eyebrow">Закрытая бета</div>
       <h2>Отдай ночную смену системе</h2>
       <p>Зарегистрируйся — и RentOS начнёт работать на твои квартиры уже сегодня: самозаселение, замки, приёмка уборки, деньги.</p>
-      <a href="https://app.rentos.online/" class="btn btn-glow">Получи ранний доступ →</a>
+      <span class="winter-action"><a href="https://app.rentos.online/" class="btn btn-glow">Получи ранний доступ →</a><span class="winter-guide" aria-hidden="true"><i class="winter-guide-coat"></i><i class="winter-guide-face"></i><i class="winter-guide-beard"></i><i class="winter-guide-hat"></i><i class="winter-guide-point"></i><i class="winter-guide-wave"></i><i class="winter-guide-arrow"></i></span></span>
       <div class="smallnote">Регистрация за пару минут · без карты</div>
       <div class="members">
         Уже среди подключённых операторов?
@@ -1369,6 +1436,16 @@
   window.addEventListener('resize',function(){
     if(window.innerWidth>1020&&nav.classList.contains('nav-open'))setNavMenu(false);
   });
+
+  var snowToggle=document.querySelector('.winter-snow-toggle');
+  if(snowToggle){
+    snowToggle.hidden=false;
+    snowToggle.addEventListener('click',function(){
+      var enabled=snowToggle.getAttribute('aria-pressed')!=='true';
+      snowToggle.setAttribute('aria-pressed',String(enabled));
+      document.querySelector('.winter-hero').classList.toggle('winter-snow-off',!enabled);
+    });
+  }
 
   // stars
   var starWrap = document.getElementById('stars');
