@@ -353,21 +353,33 @@
   .trydemo{background:var(--paper);padding:96px 0 44px}
   .trydemo .eyebrow{color:var(--primary)}
   /* ================= CUSTOMER REVIEWS ================= */
-  .customer-reviews{background:var(--paper);border-block:1px solid var(--line);padding:clamp(48px,7vw,88px) 0}
+  .customer-reviews{background:var(--paper);border-block:1px solid var(--line);padding:clamp(48px,7vw,88px) 0;scroll-margin-top:72px}
+  .customer-reviews .wrap{max-width:848px}
   .customer-reviews .sec-head{margin:0 0 clamp(20px,4vw,36px)}
   .customer-reviews .sec-head h2{margin:0}
-  .customer-reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .customer-review{padding:clamp(18px,3vw,30px);background:var(--card);border:1px solid var(--line-strong);border-radius:18px}
-  .customer-review h3{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--sub)}
-  .customer-review blockquote{font-size:clamp(16px,1.8vw,19px);font-weight:400;line-height:1.55}
-  .customer-review-highlight{
-    text-decoration-line:underline;
-    text-decoration-color:#c92e39;
-    text-decoration-thickness:2px;
-    text-underline-offset:.2em;
-  }
+  .customer-reviews-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:start;
+    gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:thin}
+  .customer-review{min-width:0;padding:16px;background:var(--card);border:1px solid var(--line-strong);border-radius:18px;scroll-snap-align:start}
+  .customer-review h3{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--sub)}
+  .customer-review-image{display:grid;place-items:center;height:clamp(200px,55vw,390px);background:#edf1f7;border-radius:12px;overflow:hidden;cursor:zoom-in}
+  .customer-review-image img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+  .customer-review-image:focus-visible{outline-offset:-3px}
+  .customer-review details{margin-top:12px;font-size:15px}
+  .customer-review summary{padding:4px 0;color:var(--sub);cursor:pointer}
+  .customer-review blockquote{margin-top:8px;line-height:1.55}
+  .customer-review-highlight{text-decoration-line:underline;text-decoration-color:#c92e39;text-decoration-thickness:2px;text-underline-offset:.2em}
+  .customer-reviews-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+  .customer-reviews-controls[hidden]{display:none}
+  .customer-reviews-controls button{width:44px;height:44px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);
+    color:var(--ink);font:24px/1 var(--body);cursor:pointer}
+  .customer-reviews-controls button[aria-disabled="true"]{opacity:.42;cursor:default}
+  .customer-reviews-controls output{color:var(--sub);font-variant-numeric:tabular-nums;font-size:14px}
   @media(max-width:640px){
-    .customer-reviews-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+    .customer-reviews-track{gap:12px}
+    .customer-review{padding:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .customer-reviews-track{scroll-behavior:auto}
   }
 
   .trydemo .sec-head{margin:0 auto 44px;text-align:center;max-width:640px}
@@ -769,26 +781,99 @@
     <div class="sec-head">
       <h2 id="customer-reviews-title">Отзывы о RentOS</h2>
     </div>
-    <div class="customer-reviews-grid">
+    <div class="customer-reviews-track" id="customer-reviews-track" tabindex="0" role="group" aria-label="Листаемые отзывы">
       <article class="customer-review">
         <h3>Фотоотчёт</h3>
-        <blockquote><p>«<span class="customer-review-highlight">Вижу фотоотчет уборки</span> - на него <span class="customer-review-highlight">удобно сослаться в спорной ситуации</span> или когда нужно уточнить вопрос гостя по наполнению квартиры».</p></blockquote>
+        <a class="customer-review-image" href="/review-images/photo-report.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот отзыва «Фотоотчёт» в новой вкладке">
+          <img src="/review-images/photo-report.jpg" width="1012" height="248" alt="" loading="lazy" decoding="async">
+        </a>
+        <details>
+          <summary>Текст отзыва</summary>
+          <blockquote><p>«<span class="customer-review-highlight">Вижу фотоотчет уборки</span> - на него <span class="customer-review-highlight">удобно сослаться в спорной ситуации</span> или когда нужно уточнить вопрос гостя по наполнению квартиры».</p></blockquote>
+        </details>
       </article>
       <article class="customer-review">
         <h3>Приёмка уборки</h3>
-        <blockquote><p>«ИИ нам помогает: <span class="customer-review-highlight">у нас нет места волосам в раковине</span> 🤪. От гостей <span class="customer-review-highlight">больше отзывов, многие возвращаются</span>».</p></blockquote>
+        <a class="customer-review-image" href="/review-images/cleaning.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот отзыва «Приёмка уборки» в новой вкладке">
+          <img src="/review-images/cleaning.jpg" width="1028" height="928" alt="" loading="lazy" decoding="async">
+        </a>
+        <details>
+          <summary>Текст отзыва</summary>
+          <blockquote><p>«ИИ нам помогает: <span class="customer-review-highlight">у нас нет места волосам в раковине</span> 🤪. От гостей <span class="customer-review-highlight">больше отзывов, многие возвращаются</span>».</p></blockquote>
+        </details>
       </article>
       <article class="customer-review">
         <h3>Заселение</h3>
-        <blockquote><p>«Мне удобно, что <span class="customer-review-highlight">в одной ссылке</span> гость заполняет и данные для договора, и там же оплата, и там же инструкция по заселению - <span class="customer-review-highlight">не нужно отправлять много сообщений</span> и ссылки на разные ресурсы».</p></blockquote>
+        <a class="customer-review-image" href="/review-images/check-in.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот отзыва «Заселение» в новой вкладке">
+          <img src="/review-images/check-in.jpg" width="1032" height="616" alt="" loading="lazy" decoding="async">
+        </a>
+        <details>
+          <summary>Текст отзыва</summary>
+          <blockquote><p>«Мне удобно, что <span class="customer-review-highlight">в одной ссылке</span> гость заполняет и данные для договора, и там же оплата, и там же инструкция по заселению - <span class="customer-review-highlight">не нужно отправлять много сообщений</span> и ссылки на разные ресурсы».</p></blockquote>
+        </details>
       </article>
       <article class="customer-review">
         <h3>Карточка гостя</h3>
-        <blockquote><p>«Пользуюсь Rentos по работе, <span class="customer-review-highlight">всё интуитивно понятно, простой интерфейс</span>. Очень нравятся карточки гостей - <span class="customer-review-highlight">открыла и вся информация перед глазами</span>».</p></blockquote>
+        <a class="customer-review-image" href="/review-images/guest-card.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот отзыва «Карточка гостя» в новой вкладке">
+          <img src="/review-images/guest-card.jpg" width="1170" height="1108" alt="" loading="lazy" decoding="async">
+        </a>
+        <details>
+          <summary>Текст отзыва</summary>
+          <blockquote><p>«Пользуюсь Rentos по работе, <span class="customer-review-highlight">всё интуитивно понятно, простой интерфейс</span>. Очень нравятся карточки гостей - <span class="customer-review-highlight">открыла и вся информация перед глазами</span>».</p></blockquote>
+        </details>
       </article>
+    </div>
+    <div class="customer-reviews-controls" hidden>
+      <button type="button" data-review-prev aria-controls="customer-reviews-track" aria-label="Предыдущий отзыв">‹</button>
+      <output aria-label="Текущий отзыв" aria-live="polite">1 / 4</output>
+      <button type="button" data-review-next aria-controls="customer-reviews-track" aria-label="Следующий отзыв">›</button>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var section=document.getElementById('customer-reviews');
+  var track=section.querySelector('.customer-reviews-track');
+  var slides=Array.from(track.children);
+  var controls=section.querySelector('.customer-reviews-controls');
+  var previous=controls.querySelector('[data-review-prev]');
+  var next=controls.querySelector('[data-review-next]');
+  var status=controls.querySelector('output');
+  var current=0;
+
+  function update(){
+    var firstLeft=slides[0].offsetLeft;
+    current=slides.reduce(function(nearest,slide,index){
+      var distance=Math.abs(slide.offsetLeft-firstLeft-track.scrollLeft);
+      var nearestDistance=Math.abs(slides[nearest].offsetLeft-firstLeft-track.scrollLeft);
+      return distance<nearestDistance?index:nearest;
+    },0);
+    var position=(current+1)+' / '+slides.length;
+    if(status.textContent!==position)status.textContent=position;
+    previous.setAttribute('aria-disabled',String(current===0));
+    next.setAttribute('aria-disabled',String(current===slides.length-1));
+  }
+
+  function goTo(index){
+    if(index<0||index>=slides.length)return;
+    track.scrollTo({left:slides[index].offsetLeft-slides[0].offsetLeft});
+  }
+
+  previous.addEventListener('click',function(){goTo(current-1)});
+  next.addEventListener('click',function(){goTo(current+1)});
+  track.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  track.addEventListener('keydown',function(event){
+    if(event.target!==track)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();
+      goTo(current+(event.key==='ArrowLeft'?-1:1));
+    }
+  });
+  controls.hidden=false;
+  update();
+})();
+</script>
 
 <!-- TRY DEMO -->
 <section class="trydemo" id="trydemo">
