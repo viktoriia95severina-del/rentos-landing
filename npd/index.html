@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Как самозанятым исполнителям подключить RentOS в «Моём налоге» и получать чеки по выплатам за уборки.">
+  <title>Выплаты самозанятым и чеки НПД — RentOS</title>
+  <link rel="canonical" href="https://rentos.online/npd/">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2130;
+      --secondary: #414b61;
+      --navy: #0f1528;
+      --paper: #f5f6fa;
+      --line: #e0e5ef;
+      --blue: #2e4da9;
+      --display: "Unbounded", Inter, system-ui, sans-serif;
+      --body: Inter, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body); }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .wrap { max-width: 57rem; width: calc(100% - 3rem); margin-inline: auto; }
+    .top, .hero { background: var(--navy); color: #fff; }
+    .top .wrap { padding-block: 1rem; border-bottom: 1px solid #2a3554; }
+    .logo { color: #fff; text-decoration: none; font: 800 1.15rem/1.4 var(--display); letter-spacing: -.02em; }
+    .logo span { color: #a4b7ff; }
+    .hero { padding: clamp(2.5rem, 8vw, 4.75rem) 0 clamp(3rem, 9vw, 5rem); }
+    h1 { font: 600 clamp(1.75rem, 4.3vw, 2.85rem)/1.22 var(--display); margin: 0; max-width: 23ch; letter-spacing: -.035em; }
+    .hero p { color: #dce5fc; max-width: 58ch; margin: 1rem 0 0; }
+    main { padding-bottom: 3.5rem; }
+    .pilot { position: relative; margin: -1.35rem 0 2.5rem; padding: 1rem 1.25rem; border: 1px solid #c9d6fc; border-radius: .75rem; background: #eaf0ff; color: #253964; }
+    h2 { font: 600 clamp(1.15rem, 3vw, 1.5rem)/1.35 var(--display); margin: 0 0 1rem; letter-spacing: -.02em; }
+    h3 { font-size: 1.05rem; line-height: 1.45; margin: 0 0 .25rem; }
+    p { margin: 0; }
+    .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: .85rem;
+      align-items: start;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--line);
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      min-height: 2rem;
+      border-radius: .55rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: #e3eaff;
+    }
+    .steps p, .support p { color: var(--secondary); }
+    .support {
+      margin-top: 2rem;
+      padding: clamp(1.15rem, 4vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: #fff;
+    }
+    .support h2 { margin-bottom: .5rem; }
+    .support-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .35rem; margin-top: .75rem; }
+    .support-links a { overflow-wrap: anywhere; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--secondary); font-size: .9rem; }
+    footer p + p { margin-top: .35rem; }
+
+    @media (max-width: 360px) {
+      .wrap { width: calc(100% - 2rem); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap"><a class="logo" href="/">RentOS<span>.</span></a></div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>Выплаты за уборки и чеки НПД</h1>
+        <p>Подключение RentOS к «Моему налогу» позволит самозанятым получать чеки по выплатам за уборки.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p class="pilot"><strong>Интеграция проходит тестирование.</strong> Ниже описаны шаги, которые будут доступны после запуска.</p>
+
+      <section aria-labelledby="connect">
+        <h2 id="connect">Как подключиться</h2>
+        <ol class="steps" role="list">
+          <li>
+            <div>
+              <h3>Откройте страницу горничной в RentOS</h3>
+              <p>Перейдите по ссылке на уборку от заказчика и откройте задачу «Подключить „Мой налог“».</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Подтвердите полномочия в «Моём налоге»</h3>
+              <p>Откройте запрос от RentOS и разрешите регистрацию дохода от вашего имени. Подтверждение требуется при подключении.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Получите чек после выплаты</h3>
+              <p>Когда банк подтвердит перевод за уборку, RentOS зарегистрирует доход и передаст чек заказчику. Чек будет доступен и в «Моём налоге».</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="support" aria-labelledby="support">
+        <h2 id="support">Поддержка RentOS</h2>
+        <p>Если нужен доступ к пилоту или помощь с подключением, напишите ассистенту RentOS.</p>
+        <div class="support-links">
+          <a href="mailto:assistant.rentos@gmail.com">assistant.rentos@gmail.com</a>
+          <a href="tel:+79939177346">+7 993 917‑73‑46</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>ООО «РЭНТОС» · ИНН 5027347760</p>
+      <p><a href="https://npd.nalog.ru/">О налоге на профессиональный доход на сайте ФНС</a></p>
+    </div>
+  </footer>
+</body>
+</html>
