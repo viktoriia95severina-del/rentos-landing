@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /deck/
 Disallow: /demo/
+Clean-param: ref
 Sitemap: https://rentos.online/sitemap.xml
