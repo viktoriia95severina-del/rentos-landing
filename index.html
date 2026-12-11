@@ -6,6 +6,25 @@
 <title>RentOS — CRM для посуточной аренды с ИИ-приёмкой уборки</title>
 <meta name="description" content="Брони, чаты, оплата и самозаселение в одном кабинете. ИИ проверяет уборку по фото и говорит горничной, что переделать до заезда.">
 <link rel="canonical" href="https://rentos.online/">
+<script>
+var rentosSearchEntry = (function() {
+  var source;
+  try { source = new URL(document.referrer); } catch (e) { return false; }
+  var searchApp = source.protocol === 'android-app:' &&
+    /^(?:com\.google\.android\.googlequicksearchbox|ru\.yandex\.searchplugin)$/.test(source.hostname);
+  var searchWebsite = /^https?:$/.test(source.protocol) &&
+    /^(?:(?:www|m)\.)?(?:ya\.ru|yandex\.(?:ru|com|by|kz|uz|com\.tr)|google\.(?:com(?:\.[a-z]{2})?|co\.[a-z]{2}|[a-z]{2,3})|bing\.com|duckduckgo\.com|search\.yahoo\.com|search\.brave\.com|go\.mail\.ru|search\.mail\.ru)$/i.test(source.hostname) &&
+    (source.pathname === '/' || /^\/(?:search|yandsearch|clck|url)(?:\/|$)/i.test(source.pathname));
+  if (!searchApp && !searchWebsite) return false;
+
+  var entry = new URL(window.location.href);
+  if (entry.searchParams.has('ref')) {
+    entry.searchParams.delete('ref');
+    try { window.history.replaceState(window.history.state, '', entry.href); } catch (e) {}
+  }
+  return true;
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1891,7 +1910,7 @@
   var urlRef=new URLSearchParams(window.location.search).get('ref');
   if (urlRef && /^vk$/i.test(urlRef)) urlRef='vk';
   var savedRef=(document.cookie.match(/(?:^|;\s*)rentos_ref=([^;]*)/)||[])[1];
-  var campaign=validRef.test(urlRef||'')?urlRef:validRef.test(savedRef||'')?savedRef:null;
+  var campaign=rentosSearchEntry?null:(validRef.test(urlRef||'')?urlRef:validRef.test(savedRef||'')?savedRef:null);
   if(campaign){
     document.querySelectorAll('a[href^="https://app.rentos.online/"]').forEach(function(link){
       var destination=new URL(link.href);
