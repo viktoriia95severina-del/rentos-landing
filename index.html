@@ -6,25 +6,7 @@
 <title>RentOS — CRM для посуточной аренды с ИИ-приёмкой уборки</title>
 <meta name="description" content="Брони, чаты, оплата и самозаселение в одном кабинете. ИИ проверяет уборку по фото и говорит горничной, что переделать до заезда.">
 <link rel="canonical" href="https://rentos.online/">
-<script>
-var rentosSearchEntry = (function() {
-  var source;
-  try { source = new URL(document.referrer); } catch (e) { return false; }
-  var searchApp = source.protocol === 'android-app:' &&
-    /^(?:com\.google\.android\.googlequicksearchbox|ru\.yandex\.searchplugin)$/.test(source.hostname);
-  var searchWebsite = /^https?:$/.test(source.protocol) &&
-    /^(?:(?:www|m)\.)?(?:ya\.ru|yandex\.(?:ru|com|by|kz|uz|com\.tr)|google\.(?:com(?:\.[a-z]{2})?|co\.[a-z]{2}|[a-z]{2,3})|bing\.com|duckduckgo\.com|search\.yahoo\.com|search\.brave\.com|go\.mail\.ru|search\.mail\.ru)$/i.test(source.hostname) &&
-    (source.pathname === '/' || /^\/(?:search|yandsearch|clck|url)(?:\/|$)/i.test(source.pathname));
-  if (!searchApp && !searchWebsite) return false;
-
-  var entry = new URL(window.location.href);
-  if (entry.searchParams.has('ref')) {
-    entry.searchParams.delete('ref');
-    try { window.history.replaceState(window.history.state, '', entry.href); } catch (e) {}
-  }
-  return true;
-})();
-</script>
+<script src="/assets/search-entry.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -209,24 +191,19 @@ var rentosSearchEntry = (function() {
 
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
   .hero-copy{padding-inline-start:19px}
-  .hero .clock{font-family:var(--mono);font-size:13px;color:var(--night-sub);letter-spacing:.03em;margin-bottom:16px;
-    display:inline-flex;align-items:center;gap:10px}
-  .hero .clock .pulse{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 0 rgba(245,165,36,.6);animation:ping 1.6s infinite}
   @keyframes ping{0%{box-shadow:0 0 0 0 rgba(245,165,36,.6)}70%{box-shadow:0 0 0 12px rgba(245,165,36,0)}100%{box-shadow:0 0 0 0 rgba(245,165,36,0)}}
-  .hero h1{position:relative;color:#b2bed8;font-weight:600;font-size:clamp(26px,2.85vw,34px);line-height:1.28;
-    letter-spacing:-.025em;margin-bottom:18px}
+  .hero h1{position:relative;color:var(--night-ink);font-weight:800;font-size:clamp(28px,4vw,50px);line-height:1.16;
+    letter-spacing:-.035em;margin-bottom:20px}
   .hero h1::before{content:"";position:absolute;inset-block:3px;inset-inline-start:-19px;width:2px;background:#667cbf;border-radius:1px}
-  .hero h1 span{display:block}
-  .hero h1 span:first-child{color:var(--night-ink)}
-  .hero h1 span:last-child{margin-top:7px}
   .hero p.lead{font-size:17px;line-height:1.55;color:#b2bed8;max-width:510px;margin-bottom:32px}
   .hero p.lead b{color:var(--night-ink);font-weight:600}
-  .hero-answer{font-size:17px;color:#b2bed8;margin-bottom:19px}
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .hero-actions .btn{height:48px;padding:0 20px;font-size:14px}
   .hero-actions .btn-ghost{border-color:transparent;padding-inline:6px;color:#b2bed8}
   .hero-actions .btn-ghost:hover,.hero-actions .btn-ghost:focus-visible{text-decoration:underline}
-  .hero-note{font-size:12px;color:var(--night-sub);margin-top:14px}
+  .hero-note{font-size:13px;color:var(--night-sub);margin-top:16px}
+  .hero-note a,.feat-link{text-decoration:underline;text-underline-offset:.2em}
+  .feat-link{display:inline-block;margin-top:12px;color:#3855a8;font-size:14px;font-weight:600}
 
   /* iPhone lock screen */
   .phone{position:relative;width:286px;height:574px;margin:0 auto;padding:7px;border-radius:48px;
@@ -656,7 +633,7 @@ var rentosSearchEntry = (function() {
   }
   @media(max-width:600px){
     .hero{padding:92px 0 52px}
-    .hero p.lead,.hero-answer{font-size:16px}
+    .hero p.lead{font-size:16px}
     .stats{grid-template-columns:1fr 1fr}
     .feats{grid-template-columns:1fr}
     .board{height:460px}
@@ -850,15 +827,13 @@ var rentosSearchEntry = (function() {
   <div class="stars" id="stars"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="clock"><span class="pulse"></span> 20:18 Гость пишет:</div>
-      <h1><span>«В квартире грязно».</span> <span>Горничная уже уехала.</span> <span>Угадай, кто поедет разгребать?</span></h1>
-      <p class="hero-answer">Ты, конечно, мой хороший, кто ж еще.</p>
-      <p class="lead"><b>RentOS</b> проверит уборку по фото до заезда и не слезет с горничной до тех пор, пока в квартире не будет чисто.</p>
+      <h1>CRM для посуточной аренды</h1>
+      <p class="lead"><b>RentOS</b> собирает бронирования, чаты и платежи в одном кабинете. Гости заселяются по ссылке, а ИИ проверяет уборку по фото до заезда.</p>
       <div class="hero-actions">
         <span class="winter-action"><a href="https://app.rentos.online/" class="btn btn-glow">Подключись</a><span class="winter-guide" aria-hidden="true"><i class="winter-guide-coat"></i><i class="winter-guide-face"></i><i class="winter-guide-beard"></i><i class="winter-guide-hat"></i><i class="winter-guide-point"></i><i class="winter-guide-wave"></i><i class="winter-guide-arrow"></i></span></span>
-        <a href="#game" class="btn btn-ghost">Проживи смену без RentOS</a>
+        <a href="#contact" class="btn btn-ghost">Заказать звонок</a>
       </div>
-      <div class="hero-note">Для профессиональных участников рынка посуточной аренды</div>
+      <div class="hero-note"><a href="#game">Проживи смену без RentOS</a></div>
     </div>
     <div>
       <div class="phone" aria-hidden="true">
@@ -1182,6 +1157,7 @@ var rentosSearchEntry = (function() {
         <div class="ben">было: код не работает</div>
         <h4>Самозаселение, замки и сейф-боксы</h4>
         <p>Гость заселяется сам: фото паспорта и селфи делает прямо в моменте — скачанный из интернета паспорт не подойдёт. Затем формируется договор, и гость получает временный код от умного замка, который гаснет после выезда. А где стоит сейф-бокс — горничная вводит код, и он не теряется в чатах. Каждый гость получает новый код.</p>
+        <a class="feat-link" href="/samozaselenie/">Как работает самозаселение</a>
       </div>
       <div class="feat">
         <div class="fico">💬</div>
@@ -1206,12 +1182,14 @@ var rentosSearchEntry = (function() {
         <div class="ben">было: горничная не подтвердила</div>
         <h4>Координация уборок <span class="ai-pill">✦ ИИ-приёмка</span></h4>
         <p>Задачи на уборку ставятся от выездов автоматически. А готовую уборку принимает ИИ по чек-листу в течение 1 минуты.</p>
+        <a class="feat-link" href="/kontrol-uborok/">Как ИИ проверяет уборку по фото</a>
       </div>
       <div class="feat">
         <div class="fico">📅</div>
         <div class="ben">было: новое бронирование в 3 ночи</div>
         <h4>Календарь бронирований для посуточной аренды</h4>
         <p>RentOS получает брони из RealtyCalendar, Bnovo, TravelLine и WeRent. Новая бронь запускает ваши настройки: договор, код, сообщения и уборку.</p>
+        <a class="feat-link" href="/avtomatizaciya-posutochnoj-arendy/">Автоматизация посуточной аренды</a>
       </div>
     </div>
 
@@ -1995,6 +1973,19 @@ var rentosSearchEntry = (function() {
     dot.style.display='none';greet();poll();phone.focus();
   }
   callOpen.addEventListener('click',function(){open('call')});
+  function openCallbackFromHash(){
+    if(window.location.hash==='#contact')open('call');
+  }
+  window.addEventListener('hashchange',openCallbackFromHash);
+  document.querySelectorAll('a[href="#contact"]').forEach(function(link){
+    link.addEventListener('click',function(event){
+      if(window.location.hash==='#contact'){
+        event.preventDefault();
+        open('call');
+      }
+    });
+  });
+  openCallbackFromHash();
   fab.addEventListener('click',function(){open('chat')});
   document.getElementById('rw-x').addEventListener('click',function(){
     box.classList.remove('on');opened=false;callOpen.setAttribute('aria-expanded','false');fab.setAttribute('aria-expanded','false');
