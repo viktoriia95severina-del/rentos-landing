@@ -72,3 +72,18 @@ test('retains existing referral tracking for QR codes and direct partner referra
     assert.match(checked.document.cookie, /rentos_ref=plentyclub/);
   }
 });
+
+test('untagged social and search entries propagate a channel without old partner attribution', () => {
+  for (const [referrer, via] of [['https://away.vk.ru/','vk'],['https://l.instagram.com/','instagram'],['https://www.google.com/','google'],['https://yandex.ru/','yandex'],['https://t.me/','telegram']]) {
+    const visitData=visit({referrer,query:'',savedRef:'plentyclub'});
+    assert.equal(visitData.campaign,null);
+    assert.ok(visitData.links.every(a=>new URL(a.href).searchParams.get('via')===via));
+    assert.equal(visitData.calls.length,0);
+  }
+});
+test('Instagram profile link accepts a trailing dot only for the known campaign', () => {
+  const result=visit({referrer:'https://l.instagram.com/',query:'?ref=viksik_sever.&utm_source=ig&utm_content=link_in_bio&fbclid=private'});
+  assert.equal(result.campaign,'viksik_sever');
+  assert.ok(result.links.every(a=>new URL(a.href).searchParams.get('via')==='instagram_bio' && !a.href.includes('private')));
+  assert.equal(visit({referrer:'',query:'?ref=plentyclub.'}).campaign,null);
+});
